@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: User description: "Active/Inactive Pet entity Status"
 
+## Clarifications
+
+### Session 2026-05-05
+
+- Q: ¿Qué debe suceder con las citas futuras programadas cuando una mascota se marca como inactiva? → A: Las citas futuras se cancelan automáticamente cuando la mascota se marca como inactiva
+- Q: ¿Cómo debe responder el sistema cuando se intenta cambiar el estado de una mascota al mismo estado que ya tiene? → A: El sistema muestra un mensaje de error indicando que la mascota ya tiene ese estado
+- Q: ¿Qué información específica debe capturar el audit trail de cambios de estado? → A: Solo timestamp y usuario que realizó el cambio
+- Q: ¿Pueden eliminarse permanentemente las mascotas que han sido marcadas como inactivas? → A: Las mascotas inactivas nunca pueden eliminarse del sistema (solo pueden marcarse como inactivas)
+- Q: ¿Debe el sistema notificar a los dueños de mascotas cuando sus citas son canceladas automáticamente? → A: No, las notificaciones son responsabilidad manual del staff de la clínica
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Mark Pet as Inactive (Priority: P1)
@@ -57,11 +67,11 @@ Clinic staff need to view and filter pets based on their active/inactive status 
 
 ### Edge Cases
 
-- What happens when attempting to mark an already inactive pet as inactive?
-- What happens when attempting to mark an already active pet as active?
-- How does the system handle pets with scheduled future appointments when marked as inactive?
-- What happens to visit history and medical records when a pet's status changes?
-- Can a pet be deleted if it has been marked as inactive, or must it remain in the system?
+- When attempting to mark an already inactive pet as inactive, the system displays an error message indicating the pet is already inactive
+- When attempting to mark an already active pet as active, the system displays an error message indicating the pet is already active
+- When a pet is marked as inactive, all scheduled future appointments are automatically cancelled
+- Visit history and medical records are preserved and remain accessible when a pet's status changes
+- Inactive pets cannot be permanently deleted from the system; they can only be marked as inactive
 
 ## Requirements *(mandatory)*
 
@@ -73,9 +83,12 @@ Clinic staff need to view and filter pets based on their active/inactive status 
 - **FR-004**: System MUST preserve all historical data (visits, medical records, owner information) regardless of pet status
 - **FR-005**: System MUST display the pet's current status when viewing pet details
 - **FR-006**: System MUST allow filtering or viewing pets by their status (active, inactive, or all)
-- **FR-007**: System MUST prevent deletion of pet records that have associated visit history, regardless of status
+- **FR-007**: System MUST prevent deletion of pet records that have been marked as inactive (inactive pets can never be permanently deleted)
 - **FR-008**: System MUST allow status changes to be made from the pet details or pet list view
-- **FR-009**: System MUST maintain an audit trail of when status changes occurred and who made them
+- **FR-009**: System MUST maintain an audit trail of when status changes occurred (timestamp) and who made them (user identifier)
+- **FR-010**: System MUST automatically cancel all future appointments when a pet is marked as inactive
+- **FR-011**: System MUST display an error message when attempting to change a pet's status to the same status it currently has
+- **FR-012**: System MUST provide a list of cancelled appointments to clinic staff when a pet is marked inactive (owner notification is staff responsibility)
 
 ### Key Entities
 
@@ -100,3 +113,4 @@ Clinic staff need to view and filter pets based on their active/inactive status 
 - Status changes are immediate and do not require approval workflow
 - Pet owners do not have direct access to change pet status (this is a staff-only function)
 - The system will track status change history for audit purposes but detailed audit reporting is out of scope for v1
+- Automatic owner notification of cancelled appointments is out of scope; clinic staff are responsible for contacting pet owners about cancelled appointments
