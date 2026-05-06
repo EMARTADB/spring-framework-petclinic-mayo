@@ -18,6 +18,23 @@
       },
       "registered_skills": [],
       "installed_at": "2026-05-05T15:21:56.948216+00:00"
+    },
+    "qa": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:ae004b14dc6b480ed50acf7608d14223dbd83ceba6b05582cdd742cb9301c334",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.qa.run"
+        ],
+        "opencode": [
+          "speckit.qa.run"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-05-06T13:46:13.099980+00:00"
     }
   }
 }
