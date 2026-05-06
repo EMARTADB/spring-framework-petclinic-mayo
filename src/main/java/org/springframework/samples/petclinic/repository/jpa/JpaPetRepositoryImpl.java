@@ -15,11 +15,14 @@
  */
 package org.springframework.samples.petclinic.repository.jpa;
 
+import java.util.Collection;
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.repository.PetRepository;
 import org.springframework.stereotype.Repository;
@@ -60,6 +63,51 @@ public class JpaPetRepositoryImpl implements PetRepository {
         } else {
             this.em.merge(pet);
         }
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public Collection<Pet> findByStatus(PetStatus status) {
+        TypedQuery<Pet> query = this.em.createQuery("SELECT pet FROM Pet pet WHERE pet.status = :status", Pet.class);
+        query.setParameter("status", status);
+        return query.getResultList();
+    }
+
+    @Override
+    public Collection<Pet> findActivePets() {
+        return findByStatus(PetStatus.ACTIVE);
+    }
+
+    @Override
+    public Collection<Pet> findInactivePets() {
+        return findByStatus(PetStatus.INACTIVE);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public Collection<Pet> findByOwnerIdAndStatus(Integer ownerId, PetStatus status) {
+        TypedQuery<Pet> query = this.em.createQuery(
+            "SELECT pet FROM Pet pet WHERE pet.owner.id = :ownerId AND pet.status = :status", Pet.class);
+        query.setParameter("ownerId", ownerId);
+        query.setParameter("status", status);
+        return query.getResultList();
+    }
+
+    @Override
+    public long countByStatus(PetStatus status) {
+        TypedQuery<Long> query = this.em.createQuery("SELECT COUNT(pet) FROM Pet pet WHERE pet.status = :status", Long.class);
+        query.setParameter("status", status);
+        return query.getSingleResult();
+    }
+
+    @Override
+    public long countActivePets() {
+        return countByStatus(PetStatus.ACTIVE);
+    }
+
+    @Override
+    public long countInactivePets() {
+        return countByStatus(PetStatus.INACTIVE);
     }
 
 }

@@ -15,11 +15,15 @@
  */
 package org.springframework.samples.petclinic.service;
 
+import java.time.LocalDate;
 import java.util.Collection;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.samples.petclinic.model.Visit;
@@ -38,6 +42,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class ClinicServiceImpl implements ClinicService {
+
+    private static final Logger log = LoggerFactory.getLogger(ClinicServiceImpl.class);
 
     private final PetRepository petRepository;
     private final VetRepository vetRepository;
@@ -106,6 +112,112 @@ public class ClinicServiceImpl implements ClinicService {
 	public Collection<Visit> findVisitsByPetId(int petId) {
 		return visitRepository.findByPetId(petId);
 	}
+
+    // Pet status management methods
+
+    @Override
+    @Transactional
+    public void changePetStatus(int petId, PetStatus newStatus, String changedBy) {
+        Pet pet = petRepository.findById(petId);
+        if (pet == null) {
+            throw new IllegalArgumentException("Pet with id " + petId + " not found");
+        }
+
+        // T027: business rule - prevent duplicate status change
+        if (pet.getStatus() == newStatus) {
+            log.warn("Pet {} already has status {}, no change applied", petId, newStatus);
+            return;
+        }
+
+        PetStatus previousStatus = pet.getStatus();
+        pet.changeStatus(newStatus, changedBy);
+
+        // T030: audit trail logging
+        log.info("Pet status changed: petId={}, name={}, from={}, to={}, changedBy={}",
+            petId, pet.getName(), previousStatus, newStatus, changedBy);
+
+        // If deactivating, cancel future visits
+        if (newStatus == PetStatus.INACTIVE) {
+            int cancelled = cancelFutureVisits(pet, changedBy);
+            log.info("Cancelled {} future visits for pet {}", cancelled, petId);
+        }
+
+        petRepository.save(pet);
+    }
+
+    @Override
+    @Transactional
+    public void activatePet(int petId, String changedBy) {
+        changePetStatus(petId, PetStatus.ACTIVE, changedBy);
+    }
+
+    @Override
+    @Transactional
+    public void deactivatePet(int petId, String changedBy) {
+        changePetStatus(petId, PetStatus.INACTIVE, changedBy);
+    }
+
+    // Status-based queries
+
+    @Override
+    @Transactional(readOnly = true)
+    public Collection<Pet> findPetsByStatus(PetStatus status) {
+        return petRepository.findByStatus(status);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Collection<Pet> findActivePets() {
+        return petRepository.findActivePets();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Collection<Pet> findInactivePets() {
+        return petRepository.findInactivePets();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Collection<Pet> findPetsByOwnerAndStatus(int ownerId, PetStatus status) {
+        return petRepository.findByOwnerIdAndStatus(ownerId, status);
+    }
+
+    // Statistics
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countPetsByStatus(PetStatus status) {
+        return petRepository.countByStatus(status);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countActivePets() {
+        return petRepository.countActivePets();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countInactivePets() {
+        return petRepository.countInactivePets();
+    }
+
+    // Private helper methods
+
+    private int cancelFutureVisits(Pet pet, String cancelledBy) {
+        Collection<Visit> visits = visitRepository.findByPetId(pet.getId());
+        LocalDate today = LocalDate.now();
+        int count = 0;
+        for (Visit visit : visits) {
+            if (visit.getDate() != null && visit.getDate().isAfter(today) && !visit.isCancelled()) {
+                visit.cancel("Pet deactivated", cancelledBy);
+                visitRepository.save(visit);
+                count++;
+            }
+        }
+        return count;
+    }
 
 
 }

@@ -19,6 +19,7 @@ import java.util.Collection;
 
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.samples.petclinic.model.Visit;
@@ -48,5 +49,28 @@ public interface ClinicService {
     Collection<Owner> findOwnerByLastName(String lastName);
 
 	Collection<Visit> findVisitsByPetId(int petId);
+
+    // Pet status management methods
+    void changePetStatus(int petId, PetStatus newStatus, String changedBy);
+
+    void activatePet(int petId, String changedBy);
+
+    void deactivatePet(int petId, String changedBy);
+
+    // Status-based queries
+    Collection<Pet> findPetsByStatus(PetStatus status);
+
+    Collection<Pet> findActivePets();
+
+    Collection<Pet> findInactivePets();
+
+    Collection<Pet> findPetsByOwnerAndStatus(int ownerId, PetStatus status);
+
+    // Statistics
+    long countPetsByStatus(PetStatus status);
+
+    long countActivePets();
+
+    long countInactivePets();
 
 }

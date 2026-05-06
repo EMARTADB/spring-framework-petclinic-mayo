@@ -15,11 +15,14 @@
  */
 package org.springframework.samples.petclinic.repository.springdatajpa;
 
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.repository.PetRepository;
 
@@ -34,4 +37,32 @@ public interface SpringDataPetRepository extends PetRepository, Repository<Pet, 
     @Override
     @Query("SELECT ptype FROM PetType ptype ORDER BY ptype.name")
     List<PetType> findPetTypes();
+
+    @Override
+    @Query("SELECT pet FROM Pet pet WHERE pet.status = :status")
+    Collection<Pet> findByStatus(@Param("status") PetStatus status);
+
+    @Override
+    @Query("SELECT pet FROM Pet pet WHERE pet.status = 'ACTIVE'")
+    Collection<Pet> findActivePets();
+
+    @Override
+    @Query("SELECT pet FROM Pet pet WHERE pet.status = 'INACTIVE'")
+    Collection<Pet> findInactivePets();
+
+    @Override
+    @Query("SELECT pet FROM Pet pet WHERE pet.owner.id = :ownerId AND pet.status = :status")
+    Collection<Pet> findByOwnerIdAndStatus(@Param("ownerId") Integer ownerId, @Param("status") PetStatus status);
+
+    @Override
+    @Query("SELECT COUNT(pet) FROM Pet pet WHERE pet.status = :status")
+    long countByStatus(@Param("status") PetStatus status);
+
+    @Override
+    @Query("SELECT COUNT(pet) FROM Pet pet WHERE pet.status = 'ACTIVE'")
+    long countActivePets();
+
+    @Override
+    @Query("SELECT COUNT(pet) FROM Pet pet WHERE pet.status = 'INACTIVE'")
+    long countInactivePets();
 }

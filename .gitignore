@@ -14,5 +14,16 @@ bin/
 # Maven
 target/
 
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.env*
+
 # OS
 .DS_Store
+Thumbs.db
+*.tmp
+*.swp

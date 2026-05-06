@@ -62,12 +62,16 @@ CREATE TABLE IF NOT EXISTS pets (
   birth_date DATE,
   type_id INT NOT NULL,
   owner_id INT NOT NULL,
+  status VARCHAR(20) DEFAULT 'ACTIVE' NOT NULL,
+  status_changed_date TIMESTAMP,
+  status_changed_by VARCHAR(50),
   FOREIGN KEY (owner_id) REFERENCES owners(id),
   FOREIGN KEY (type_id) REFERENCES types(id),
   CONSTRAINT pk_pets PRIMARY KEY (id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_pets_name ON pets (name);
+CREATE INDEX IF NOT EXISTS idx_pets_status ON pets (status);
 
 ALTER SEQUENCE pets_id_seq RESTART WITH 100;
 
@@ -77,8 +81,16 @@ CREATE TABLE IF NOT EXISTS visits (
   pet_id INT NOT NULL,
   visit_date DATE,
   description VARCHAR(255),
+  cancelled BOOLEAN DEFAULT FALSE,
+  cancellation_reason VARCHAR(255),
+  cancelled_date DATE,
+  cancelled_by VARCHAR(50),
   FOREIGN KEY (pet_id) REFERENCES pets(id),
   CONSTRAINT pk_visits PRIMARY KEY (id)
 );
 
 ALTER SEQUENCE visits_id_seq RESTART WITH 100;
+
+CREATE INDEX IF NOT EXISTS idx_visits_pet_id ON visits (pet_id);
+CREATE INDEX IF NOT EXISTS idx_visits_cancelled ON visits (cancelled);
+CREATE INDEX IF NOT EXISTS idx_visits_future_active ON visits (pet_id, visit_date, cancelled);

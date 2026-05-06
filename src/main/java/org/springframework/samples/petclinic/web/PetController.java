@@ -17,6 +17,7 @@ package org.springframework.samples.petclinic.web;
 
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.service.ClinicService;
 import org.springframework.stereotype.Controller;
@@ -25,6 +26,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
 
@@ -106,6 +108,55 @@ public class PetController {
         owner.addPet(pet);
         this.clinicService.savePet(pet);
         return "redirect:/owners/{ownerId}";
+    }
+
+    @PostMapping(value = "/pets/{petId}/activate")
+    public String activatePet(@PathVariable("petId") int petId, RedirectAttributes redirectAttributes) {
+        try {
+            Pet pet = this.clinicService.findPetById(petId);
+            if (pet == null) {
+                redirectAttributes.addFlashAttribute("error", "Pet not found.");
+                return "redirect:/owners/{ownerId}";
+            }
+            if (pet.isActive()) {
+                redirectAttributes.addFlashAttribute("error", "Pet is already active.");
+                return "redirect:/owners/{ownerId}";
+            }
+            this.clinicService.activatePet(petId, "SYSTEM");
+            redirectAttributes.addFlashAttribute("message", "Pet '" + pet.getName() + "' has been successfully activated.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to activate pet: " + e.getMessage());
+        }
+        return "redirect:/owners/{ownerId}";
+    }
+
+    @PostMapping(value = "/pets/{petId}/deactivate")
+    public String deactivatePet(@PathVariable("petId") int petId,
+                               @RequestParam(value = "reason", required = false) String reason,
+                               RedirectAttributes redirectAttributes) {
+        try {
+            Pet pet = this.clinicService.findPetById(petId);
+            if (pet == null) {
+                redirectAttributes.addFlashAttribute("error", "Pet not found.");
+                return "redirect:/owners/{ownerId}";
+            }
+            if (pet.isInactive()) {
+                redirectAttributes.addFlashAttribute("error", "Pet is already inactive.");
+                return "redirect:/owners/{ownerId}";
+            }
+            this.clinicService.deactivatePet(petId, "SYSTEM");
+            redirectAttributes.addFlashAttribute("message", "Pet '" + pet.getName() + "' has been deactivated. Future visits have been cancelled.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to deactivate pet: " + e.getMessage());
+        }
+        return "redirect:/owners/{ownerId}";
+    }
+
+    @GetMapping(value = "/pets/{petId}")
+    public String showPet(@PathVariable("petId") int petId, ModelMap model) {
+        Pet pet = this.clinicService.findPetById(petId);
+        model.put("pet", pet);
+        return "pets/petDetails";
     }
 
 }

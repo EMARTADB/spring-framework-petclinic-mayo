@@ -17,12 +17,14 @@ package org.springframework.samples.petclinic.repository.jdbc;
 
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.orm.ObjectRetrievalFailureException;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.repository.OwnerRepository;
 import org.springframework.samples.petclinic.repository.PetRepository;
@@ -30,6 +32,10 @@ import org.springframework.samples.petclinic.util.EntityUtils;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -94,7 +100,8 @@ public class JdbcPetRepositoryImpl implements PetRepository {
             this.jdbcClient
                 .sql("""
                     UPDATE pets
-                    SET name=:name, birth_date=:birth_date, type_id=:type_id, owner_id=:owner_id
+                    SET name=:name, birth_date=:birth_date, type_id=:type_id, owner_id=:owner_id,
+                        status=:status, status_changed_date=:status_changed_date, status_changed_by=:status_changed_by
                     WHERE id=:id
                     """)
                 .paramSource(createPetParameterSource(pet))
@@ -111,7 +118,89 @@ public class JdbcPetRepositoryImpl implements PetRepository {
             .addValue("name", pet.getName())
             .addValue("birth_date", pet.getBirthDate())
             .addValue("type_id", pet.getType().getId())
-            .addValue("owner_id", pet.getOwner().getId());
+            .addValue("owner_id", pet.getOwner().getId())
+            .addValue("status", pet.getStatus() != null ? pet.getStatus().name() : PetStatus.ACTIVE.name())
+            .addValue("status_changed_date", pet.getStatusChangedDate())
+            .addValue("status_changed_by", pet.getStatusChangedBy());
+    }
+
+    @Override
+    public Collection<Pet> findByStatus(PetStatus status) {
+        return this.jdbcClient
+            .sql("SELECT id, name, birth_date, type_id, owner_id, status, status_changed_date, status_changed_by FROM pets WHERE status = :status")
+            .param("status", status.name())
+            .query(new PetRowMapper())
+            .list();
+    }
+
+    @Override
+    public Collection<Pet> findActivePets() {
+        return findByStatus(PetStatus.ACTIVE);
+    }
+
+    @Override
+    public Collection<Pet> findInactivePets() {
+        return findByStatus(PetStatus.INACTIVE);
+    }
+
+    @Override
+    public Collection<Pet> findByOwnerIdAndStatus(Integer ownerId, PetStatus status) {
+        return this.jdbcClient
+            .sql("SELECT id, name, birth_date, type_id, owner_id, status, status_changed_date, status_changed_by FROM pets WHERE owner_id = :ownerId AND status = :status")
+            .param("ownerId", ownerId)
+            .param("status", status.name())
+            .query(new PetRowMapper())
+            .list();
+    }
+
+    @Override
+    public long countByStatus(PetStatus status) {
+        return this.jdbcClient
+            .sql("SELECT COUNT(*) FROM pets WHERE status = :status")
+            .param("status", status.name())
+            .query(Long.class)
+            .single();
+    }
+
+    @Override
+    public long countActivePets() {
+        return countByStatus(PetStatus.ACTIVE);
+    }
+
+    @Override
+    public long countInactivePets() {
+        return countByStatus(PetStatus.INACTIVE);
+    }
+
+    /**
+     * Row mapper for Pet entities with status fields.
+     */
+    private static class PetRowMapper implements RowMapper<Pet> {
+        @Override
+        public Pet mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Pet pet = new Pet();
+            pet.setId(rs.getInt("id"));
+            pet.setName(rs.getString("name"));
+            pet.setBirthDate(rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null);
+            
+            // Set status
+            String statusStr = rs.getString("status");
+            if (statusStr != null) {
+                pet.setStatus(PetStatus.valueOf(statusStr));
+            } else {
+                pet.setStatus(PetStatus.ACTIVE);
+            }
+            
+            // Set status audit fields
+            java.sql.Timestamp statusChangedTimestamp = rs.getTimestamp("status_changed_date");
+            if (statusChangedTimestamp != null) {
+                pet.setStatusChangedDate(statusChangedTimestamp.toLocalDateTime());
+            }
+            pet.setStatusChangedBy(rs.getString("status_changed_by"));
+            
+            // Note: type and owner will be loaded separately when needed
+            return pet;
+        }
     }
 
 }

@@ -15,10 +15,12 @@
  */
 package org.springframework.samples.petclinic.repository;
 
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.samples.petclinic.model.BaseEntity;
 import org.springframework.samples.petclinic.model.Pet;
+import org.springframework.samples.petclinic.model.PetStatus;
 import org.springframework.samples.petclinic.model.PetType;
 
 /**
@@ -55,5 +57,58 @@ public interface PetRepository {
      * @see BaseEntity#isNew
      */
     void save(Pet pet);
+
+    /**
+     * Retrieve pets by status.
+     *
+     * @param status the status to filter by
+     * @return a <code>Collection</code> of <code>Pet</code>s with the specified status
+     */
+    Collection<Pet> findByStatus(PetStatus status);
+
+    /**
+     * Retrieve all active pets.
+     *
+     * @return a <code>Collection</code> of active <code>Pet</code>s
+     */
+    Collection<Pet> findActivePets();
+
+    /**
+     * Retrieve all inactive pets.
+     *
+     * @return a <code>Collection</code> of inactive <code>Pet</code>s
+     */
+    Collection<Pet> findInactivePets();
+
+    /**
+     * Retrieve pets by owner ID and status.
+     *
+     * @param ownerId the owner ID
+     * @param status the status to filter by
+     * @return a <code>Collection</code> of <code>Pet</code>s for the owner with the specified status
+     */
+    Collection<Pet> findByOwnerIdAndStatus(Integer ownerId, PetStatus status);
+
+    /**
+     * Count pets by status.
+     *
+     * @param status the status to count
+     * @return the number of pets with the specified status
+     */
+    long countByStatus(PetStatus status);
+
+    /**
+     * Count active pets.
+     *
+     * @return the number of active pets
+     */
+    long countActivePets();
+
+    /**
+     * Count inactive pets.
+     *
+     * @return the number of inactive pets
+     */
+    long countInactivePets();
 
 }

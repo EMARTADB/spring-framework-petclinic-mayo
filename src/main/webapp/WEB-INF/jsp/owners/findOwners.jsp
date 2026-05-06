@@ -22,6 +22,18 @@
             </div>
         </div>
         <div class="form-group">
+            <div class="control-group">
+                <label class="col-sm-2 control-label">Pet status </label>
+                <div class="col-sm-10">
+                    <select name="petStatus" class="form-select" style="width:auto;">
+                        <option value="">Any</option>
+                        <option value="ACTIVE">Active pets only</option>
+                        <option value="INACTIVE">Inactive pets only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
                 <button type="submit" class="btn btn-primary">Find Owner</button>
             </div>

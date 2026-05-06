@@ -24,10 +24,10 @@
 
 **Purpose**: Database schema updates and basic structure for pet status management
 
-- [ ] T001 Update H2 database schema in src/main/resources/db/h2/schema.sql
-- [ ] T002 [P] Update MySQL database schema in src/main/resources/db/mysql/schema.sql
-- [ ] T003 [P] Update PostgreSQL database schema in src/main/resources/db/postgresql/schema.sql
-- [ ] T004 Update sample data in src/main/resources/db/h2/data.sql
+- [X] T001 Update H2 database schema in src/main/resources/db/h2/schema.sql
+- [X] T002 [P] Update MySQL database schema in src/main/resources/db/mysql/schema.sql
+- [X] T003 [P] Update PostgreSQL database schema in src/main/resources/db/postgresql/schema.sql
+- [X] T004 Update sample data in src/main/resources/db/h2/data.sql
 
 ---
 
@@ -37,9 +37,9 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T005 Create PetStatus enum in src/main/java/org/springframework/samples/petclinic/model/PetStatus.java
-- [ ] T006 Extend Pet entity with status fields in src/main/java/org/springframework/samples/petclinic/model/Pet.java
-- [ ] T007 Extend Visit entity with cancellation fields in src/main/java/org/springframework/samples/petclinic/model/Visit.java
+- [X] T005 Create PetStatus enum in src/main/java/org/springframework/samples/petclinic/model/PetStatus.java
+- [X] T006 Extend Pet entity with status fields in src/main/java/org/springframework/samples/petclinic/model/Pet.java
+- [X] T007 Extend Visit entity with cancellation fields in src/main/java/org/springframework/samples/petclinic/model/Visit.java
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -53,15 +53,15 @@
 
 ### Implementation for User Story 1
 
-- [ ] T008 [P] [US1] Add status-based query methods to PetRepository interface in src/main/java/org/springframework/samples/petclinic/repository/PetRepository.java
-- [ ] T009 [P] [US1] Implement status queries in JPA repository in src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java
-- [ ] T010 [P] [US1] Implement status queries in JDBC repository in src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java
-- [ ] T011 [P] [US1] Implement status queries in Spring Data JPA repository in src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepository.java
-- [ ] T012 [US1] Add pet status change methods to ClinicService interface in src/main/java/org/springframework/samples/petclinic/service/ClinicService.java
-- [ ] T013 [US1] Implement pet deactivation logic with visit cancellation in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
-- [ ] T014 [US1] Add deactivate pet endpoint to PetController in src/main/java/org/springframework/samples/petclinic/web/PetController.java
-- [ ] T015 [US1] Update owner details view with deactivate button in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
-- [ ] T016 [US1] Add deactivation modal dialog in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T008 [P] [US1] Add status-based query methods to PetRepository interface in src/main/java/org/springframework/samples/petclinic/repository/PetRepository.java
+- [X] T009 [P] [US1] Implement status queries in JPA repository in src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java
+- [X] T010 [P] [US1] Implement status queries in JDBC repository in src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java
+- [X] T011 [P] [US1] Implement status queries in Spring Data JPA repository in src/main/java/org/springframework/samples/petclinic/repository/springdatajpa/SpringDataPetRepository.java
+- [X] T012 [US1] Add pet status change methods to ClinicService interface in src/main/java/org/springframework/samples/petclinic/service/ClinicService.java
+- [X] T013 [US1] Implement pet deactivation logic with visit cancellation in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
+- [X] T014 [US1] Add deactivate pet endpoint to PetController in src/main/java/org/springframework/samples/petclinic/web/PetController.java
+- [X] T015 [US1] Update owner details view with deactivate button in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T016 [US1] Add deactivation modal dialog in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - pets can be marked inactive and future visits are cancelled
 
@@ -75,10 +75,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Add pet activation logic to ClinicServiceImpl in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
-- [ ] T018 [US2] Add activate pet endpoint to PetController in src/main/java/org/springframework/samples/petclinic/web/PetController.java
-- [ ] T019 [US2] Add activate button to owner details view in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
-- [ ] T020 [US2] Add activation modal dialog in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T017 [US2] Add pet activation logic to ClinicServiceImpl in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
+- [X] T018 [US2] Add activate pet endpoint to PetController in src/main/java/org/springframework/samples/petclinic/web/PetController.java
+- [X] T019 [US2] Add activate button to owner details view in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T020 [US2] Add activation modal dialog in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - pets can be deactivated and reactivated
 
@@ -92,12 +92,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T021 [P] [US3] Add status filtering to OwnerController showOwner method in src/main/java/org/springframework/samples/petclinic/web/OwnerController.java
-- [ ] T022 [P] [US3] Add owner-specific pet status queries to ClinicServiceImpl in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
-- [ ] T023 [US3] Add status filter dropdown to owner details view in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
-- [ ] T024 [US3] Update pet list table to show status badges in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
-- [ ] T025 [US3] Add status filtering to owner search views in src/main/webapp/WEB-INF/jsp/owners/findOwners.jsp
-- [ ] T026 [US3] Update owner search results to display pet status in src/main/webapp/WEB-INF/jsp/owners/ownersList.jsp
+- [X] T021 [P] [US3] Add status filtering to OwnerController showOwner method in src/main/java/org/springframework/samples/petclinic/web/OwnerController.java
+- [X] T022 [P] [US3] Add owner-specific pet status queries to ClinicServiceImpl in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
+- [X] T023 [US3] Add status filter dropdown to owner details view in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T024 [US3] Update pet list table to show status badges in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T025 [US3] Add status filtering to owner search views in src/main/webapp/WEB-INF/jsp/owners/findOwners.jsp
+- [X] T026 [US3] Update owner search results to display pet status in src/main/webapp/WEB-INF/jsp/owners/ownersList.jsp
 
 **Checkpoint**: All user stories should now be independently functional - complete pet status management with filtering
 
@@ -107,13 +107,13 @@
 
 **Purpose**: Improvements that affect multiple user stories and ensure robustness
 
-- [ ] T027 [P] Add business rule validation for status changes in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
-- [ ] T028 [P] Add error handling for duplicate status changes in src/main/java/org/springframework/samples/petclinic/web/PetController.java
-- [ ] T029 [P] Update JDBC repository row mapper for status field in src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java
-- [ ] T030 [P] Add status change audit trail logging in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
-- [ ] T031 Add CSS styling for status badges in src/main/webapp/resources/css/petclinic.css
-- [ ] T032 Add JavaScript for modal interactions in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
-- [ ] T033 Run quickstart.md validation across all database profiles
+- [X] T027 [P] Add business rule validation for status changes in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
+- [X] T028 [P] Add error handling for duplicate status changes in src/main/java/org/springframework/samples/petclinic/web/PetController.java
+- [X] T029 [P] Update JDBC repository row mapper for status field in src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java
+- [X] T030 [P] Add status change audit trail logging in src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java
+- [X] T031 Add CSS styling for status badges in src/main/webapp/resources/css/petclinic.css
+- [X] T032 Add JavaScript for modal interactions in src/main/webapp/WEB-INF/jsp/owners/ownerDetails.jsp
+- [X] T033 Run quickstart.md validation across all database profiles
 
 ---
 

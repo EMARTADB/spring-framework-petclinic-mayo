@@ -47,7 +47,11 @@ CREATE TABLE IF NOT EXISTS pets (
   birth_date DATE,
   type_id INT(4) UNSIGNED NOT NULL,
   owner_id INT(4) UNSIGNED NOT NULL,
+  status VARCHAR(20) DEFAULT 'ACTIVE' NOT NULL,
+  status_changed_date TIMESTAMP NULL,
+  status_changed_by VARCHAR(50),
   INDEX(name),
+  INDEX(status),
   FOREIGN KEY (owner_id) REFERENCES owners(id),
   FOREIGN KEY (type_id) REFERENCES types(id)
 ) engine=InnoDB;
@@ -57,5 +61,12 @@ CREATE TABLE IF NOT EXISTS visits (
   pet_id INT(4) UNSIGNED NOT NULL,
   visit_date DATE,
   description VARCHAR(255),
+  cancelled BOOLEAN DEFAULT FALSE,
+  cancellation_reason VARCHAR(255),
+  cancelled_date DATE,
+  cancelled_by VARCHAR(50),
+  INDEX(pet_id),
+  INDEX(cancelled),
+  INDEX(pet_id, visit_date, cancelled),
   FOREIGN KEY (pet_id) REFERENCES pets(id)
 ) engine=InnoDB;

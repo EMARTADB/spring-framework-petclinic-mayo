@@ -38,7 +38,15 @@
                 </td>
                 <td>
                     <c:forEach var="pet" items="${owner.pets}">
-                        <c:out value="${pet.name} "/>
+                        <c:out value="${pet.name}"/>
+                        <c:choose>
+                            <c:when test="${pet.status == 'ACTIVE'}">
+                                <span class="badge pet-status-active">A</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="badge pet-status-inactive">I</span>
+                            </c:otherwise>
+                        </c:choose>
                     </c:forEach>
                 </td>
             </tr>

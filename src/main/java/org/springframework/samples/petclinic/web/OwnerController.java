@@ -123,9 +123,11 @@ public class OwnerController {
      * @return a ModelMap with the model attributes for the view
      */
     @GetMapping("/owners/{ownerId}")
-    public ModelAndView showOwner(@PathVariable("ownerId") int ownerId) {
+    public ModelAndView showOwner(@PathVariable("ownerId") int ownerId,
+                                  @RequestParam(value = "statusFilter", required = false) String statusFilter) {
         ModelAndView mav = new ModelAndView("owners/ownerDetails");
         mav.addObject(this.clinicService.findOwnerById(ownerId));
+        mav.addObject("statusFilter", statusFilter != null ? statusFilter : "ALL");
         return mav;
     }
 
