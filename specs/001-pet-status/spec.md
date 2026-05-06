@@ -9,11 +9,11 @@
 
 ### Session 2026-05-05
 
-- Q: ¿Qué debe suceder con las citas futuras programadas cuando una mascota se marca como inactiva? → A: Las citas futuras se cancelan automáticamente cuando la mascota se marca como inactiva
-- Q: ¿Cómo debe responder el sistema cuando se intenta cambiar el estado de una mascota al mismo estado que ya tiene? → A: El sistema muestra un mensaje de error indicando que la mascota ya tiene ese estado
-- Q: ¿Qué información específica debe capturar el audit trail de cambios de estado? → A: Solo timestamp y usuario que realizó el cambio
-- Q: ¿Pueden eliminarse permanentemente las mascotas que han sido marcadas como inactivas? → A: Las mascotas inactivas nunca pueden eliminarse del sistema (solo pueden marcarse como inactivas)
-- Q: ¿Debe el sistema notificar a los dueños de mascotas cuando sus citas son canceladas automáticamente? → A: No, las notificaciones son responsabilidad manual del staff de la clínica
+- Q: What should happen to scheduled future appointments when a pet is marked as inactive? → A: Future appointments are automatically canceled when a pet is marked as inactive.
+- Q: How should the system respond when an attempt is made to change a pet's status to the same status it already has? → A: The system displays an error message indicating that the pet already has that status.
+- Q: What specific information should the status change audit trail capture? → A: Only the timestamp and the user who made the change.
+- Q: Can pets that have been marked as inactive be permanently deleted? → A: Inactive pets can never be deleted from the system (they can only be marked as inactive).
+- Q: Should the system notify pet owners when their appointments are automatically canceled? → A: No, notifications are the responsibility of the clinic staff.
 
 ## User Scenarios & Testing *(mandatory)*
 
