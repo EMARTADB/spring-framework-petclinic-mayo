@@ -54,6 +54,15 @@
                         <dd><petclinic:localDate date="${pet.birthDate}" pattern="yyyy-MM-dd"/></dd>
                         <dt>Type</dt>
                         <dd><c:out value="${pet.type.name}"/></dd>
+                        <dt>Gender</dt>
+                        <dd>
+                            <c:choose>
+                                <c:when test="${pet.gender == 'MALE'}">Macho</c:when>
+                                <c:when test="${pet.gender == 'FEMALE'}">Hembra</c:when>
+                                <c:when test="${pet.gender == 'UNKNOWN'}">Desconocido</c:when>
+                                <c:otherwise></c:otherwise>
+                            </c:choose>
+                        </dd>
                     </dl>
                 </th>
                 <td>

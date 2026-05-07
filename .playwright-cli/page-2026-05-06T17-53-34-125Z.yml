@@ -1,0 +1,379 @@
+- main [ref=e4]:
+  - generic [ref=e5]:
+    - navigation [ref=e7]:
+      - link "All25" [ref=e8] [cursor=pointer]:
+        - /url: "#?"
+      - link "Passed16" [ref=e9] [cursor=pointer]:
+        - /url: "#?q=s%3Apassed"
+        - img [ref=e10]
+        - text: Passed16
+      - link "Failed9" [ref=e12] [cursor=pointer]:
+        - /url: "#?q=s%3Afailed"
+        - img [ref=e13]
+        - text: Failed9
+      - link "Flaky0" [ref=e15] [cursor=pointer]:
+        - /url: "#?q=s%3Aflaky"
+      - link "Skipped9" [ref=e16] [cursor=pointer]:
+        - /url: "#?q=s%3Askipped"
+        - img [ref=e17]
+        - text: Skipped9
+      - link "Speedboard" [ref=e19] [cursor=pointer]:
+        - /url: "#?speedboard"
+        - img [ref=e20]
+      - button "Settings" [ref=e22] [cursor=pointer]:
+        - img [ref=e23]
+    - generic [ref=e25]:
+      - img
+      - textbox "Search tests" [ref=e26]
+  - generic [ref=e28]:
+    - generic [ref=e30]: "Project: chromium"
+    - generic [ref=e32]: 6/5/2026, 19:49:30
+    - generic [ref=e33]: "Total time: 3.0m"
+  - generic [ref=e34]:
+    - button "pet-status/mark-active-pet-as-inactive.spec.ts" [expanded] [ref=e35] [cursor=pointer]:
+      - img [ref=e36]
+      - text: pet-status/mark-active-pet-as-inactive.spec.ts
+    - region [ref=e38]:
+      - list [ref=e39]:
+        - listitem [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - img [ref=e44]
+              - generic [ref=e46]:
+                - 'link "US-001: Mark Pet as Inactive › AC-1: marking an active pet as inactive changes its status to inactive" [ref=e47] [cursor=pointer]':
+                  - /url: "#?testId=05dc8176a66c2cde72a1-116e366f912ab6135fb0"
+                - generic [ref=e50] [cursor=pointer]: chromium
+            - generic [ref=e51]: 609ms
+          - link "pet-status/mark-active-pet-as-inactive.spec.ts:21" [ref=e54] [cursor=pointer]:
+            - /url: "#?testId=05dc8176a66c2cde72a1-116e366f912ab6135fb0"
+            - generic [ref=e55]: pet-status/mark-active-pet-as-inactive.spec.ts:21
+        - listitem [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]:
+              - img [ref=e60]
+              - generic [ref=e62]:
+                - 'link "US-001: Mark Pet as Inactive › AC-2: inactive pet does not appear in the active pets list" [ref=e63] [cursor=pointer]':
+                  - /url: "#?testId=05dc8176a66c2cde72a1-a7fbcfb420449f4a014c"
+                - generic [ref=e66] [cursor=pointer]: chromium
+            - generic [ref=e67]: 30.1s
+          - link "pet-status/mark-active-pet-as-inactive.spec.ts:47" [ref=e70] [cursor=pointer]:
+            - /url: "#?testId=05dc8176a66c2cde72a1-a7fbcfb420449f4a014c"
+            - generic [ref=e71]: pet-status/mark-active-pet-as-inactive.spec.ts:47
+        - listitem [ref=e72]:
+          - generic [ref=e73]:
+            - generic [ref=e74]:
+              - img [ref=e76]
+              - generic [ref=e78]:
+                - 'link "US-001: Mark Pet as Inactive › AC-3: inactive pet can still be found with status shown as inactive" [ref=e79] [cursor=pointer]':
+                  - /url: "#?testId=05dc8176a66c2cde72a1-87d143d6cd826a226bc3"
+                - generic [ref=e82] [cursor=pointer]: chromium
+            - generic [ref=e83]: 30.1s
+          - link "pet-status/mark-active-pet-as-inactive.spec.ts:63" [ref=e86] [cursor=pointer]:
+            - /url: "#?testId=05dc8176a66c2cde72a1-87d143d6cd826a226bc3"
+            - generic [ref=e87]: pet-status/mark-active-pet-as-inactive.spec.ts:63
+        - listitem [ref=e88]:
+          - generic [ref=e89]:
+            - generic [ref=e90]:
+              - img [ref=e92]
+              - generic [ref=e94]:
+                - 'link "US-001: Mark Pet as Inactive › new pet defaults to ACTIVE status when created" [ref=e95] [cursor=pointer]':
+                  - /url: "#?testId=05dc8176a66c2cde72a1-dff9f1bbcd76d14ff2c9"
+                - generic [ref=e98] [cursor=pointer]: chromium
+            - generic [ref=e99]: 30.1s
+          - link "pet-status/mark-active-pet-as-inactive.spec.ts:81" [ref=e102] [cursor=pointer]:
+            - /url: "#?testId=05dc8176a66c2cde72a1-dff9f1bbcd76d14ff2c9"
+            - generic [ref=e103]: pet-status/mark-active-pet-as-inactive.spec.ts:81
+        - listitem [ref=e104]:
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - img [ref=e108]
+              - generic [ref=e110]:
+                - 'link "US-001: Mark Pet as Inactive › deactivating a pet automatically cancels future appointments" [ref=e111] [cursor=pointer]':
+                  - /url: "#?testId=05dc8176a66c2cde72a1-56fcc3ebf7c44c1dd4f3"
+                - generic [ref=e114] [cursor=pointer]: chromium
+            - generic [ref=e115]: 30.2s
+          - link "pet-status/mark-active-pet-as-inactive.spec.ts:102" [ref=e118] [cursor=pointer]:
+            - /url: "#?testId=05dc8176a66c2cde72a1-56fcc3ebf7c44c1dd4f3"
+            - generic [ref=e119]: pet-status/mark-active-pet-as-inactive.spec.ts:102
+  - generic [ref=e120]:
+    - button "pet-status/new-pet-defaults-to-active.spec.ts" [expanded] [ref=e121] [cursor=pointer]:
+      - img [ref=e122]
+      - text: pet-status/new-pet-defaults-to-active.spec.ts
+    - region [ref=e124]:
+      - list [ref=e125]:
+        - listitem [ref=e126]:
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - img [ref=e130]
+              - generic [ref=e132]:
+                - 'link "Edge Cases: Pet Status › EC-1: attempting to deactivate an already inactive pet shows an error" [ref=e133] [cursor=pointer]':
+                  - /url: "#?testId=cb8aa9f288c8a0543533-08a2a37c690ea36bc713"
+                - generic [ref=e136] [cursor=pointer]: chromium
+            - generic [ref=e137]: 30.1s
+          - link "pet-status/new-pet-defaults-to-active.spec.ts:22" [ref=e140] [cursor=pointer]:
+            - /url: "#?testId=cb8aa9f288c8a0543533-08a2a37c690ea36bc713"
+            - generic [ref=e141]: pet-status/new-pet-defaults-to-active.spec.ts:22
+        - listitem [ref=e142]:
+          - generic [ref=e143]:
+            - generic [ref=e144]:
+              - img [ref=e146]
+              - generic [ref=e148]:
+                - 'link "Edge Cases: Pet Status › EC-2: attempting to activate an already active pet shows an error" [ref=e149] [cursor=pointer]':
+                  - /url: "#?testId=cb8aa9f288c8a0543533-0e8115d7c27f5261da5a"
+                - generic [ref=e152] [cursor=pointer]: chromium
+            - generic [ref=e153]: 0ms
+          - link "pet-status/new-pet-defaults-to-active.spec.ts:59" [ref=e156] [cursor=pointer]:
+            - /url: "#?testId=cb8aa9f288c8a0543533-0e8115d7c27f5261da5a"
+            - generic [ref=e157]: pet-status/new-pet-defaults-to-active.spec.ts:59
+  - generic [ref=e158]:
+    - button "pet-status/reactivate-inactive-pet.spec.ts" [expanded] [ref=e159] [cursor=pointer]:
+      - img [ref=e160]
+      - text: pet-status/reactivate-inactive-pet.spec.ts
+    - region [ref=e162]:
+      - list [ref=e163]:
+        - listitem [ref=e164]:
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - img [ref=e168]
+              - generic [ref=e170]:
+                - 'link "US-002: Reactivate Inactive Pet › AC-1: reactivating an inactive pet changes its status to active" [ref=e171] [cursor=pointer]':
+                  - /url: "#?testId=052f4e939a749e5adcc4-631695a7bdf9ecb85687"
+                - generic [ref=e174] [cursor=pointer]: chromium
+            - generic [ref=e175]: 0ms
+          - link "pet-status/reactivate-inactive-pet.spec.ts:47" [ref=e178] [cursor=pointer]:
+            - /url: "#?testId=052f4e939a749e5adcc4-631695a7bdf9ecb85687"
+            - generic [ref=e179]: pet-status/reactivate-inactive-pet.spec.ts:47
+  - generic [ref=e180]:
+    - button "pet-status/status-shown-in-owner-detail.spec.ts" [expanded] [ref=e181] [cursor=pointer]:
+      - img [ref=e182]
+      - text: pet-status/status-shown-in-owner-detail.spec.ts
+    - region [ref=e184]:
+      - list [ref=e185]:
+        - listitem [ref=e186]:
+          - generic [ref=e187]:
+            - generic [ref=e188]:
+              - img [ref=e190]
+              - generic [ref=e192]:
+                - 'link "US-003: Filter Pets by Status › AC-1: \"Active only\" filter shows only active pets" [ref=e193] [cursor=pointer]':
+                  - /url: "#?testId=914b6c7fb63f2ef1e519-dea42cf023a57eb7584c"
+                - generic [ref=e196] [cursor=pointer]: chromium
+            - generic [ref=e197]: 0ms
+          - link "pet-status/status-shown-in-owner-detail.spec.ts:29" [ref=e200] [cursor=pointer]:
+            - /url: "#?testId=914b6c7fb63f2ef1e519-dea42cf023a57eb7584c"
+            - generic [ref=e201]: pet-status/status-shown-in-owner-detail.spec.ts:29
+  - generic [ref=e202]:
+    - button "pet-gender/edit-pet-gender.spec.ts" [expanded] [ref=e203] [cursor=pointer]:
+      - img [ref=e204]
+      - text: pet-gender/edit-pet-gender.spec.ts
+    - region [ref=e206]:
+      - list [ref=e207]:
+        - listitem [ref=e208]:
+          - generic [ref=e209]:
+            - generic [ref=e210]:
+              - img [ref=e212]
+              - generic [ref=e214]:
+                - 'link "US3: Edit Existing Pet Gender › AC-1: pet with no gender → edit → select Hembra → updated to FEMALE" [ref=e215] [cursor=pointer]':
+                  - /url: "#?testId=6f203ed108bac039ae29-21ffac55aaf2edc15231"
+                - generic [ref=e218] [cursor=pointer]: chromium
+            - generic [ref=e219]: 6.3s
+          - link "pet-gender/edit-pet-gender.spec.ts:41" [ref=e222] [cursor=pointer]:
+            - /url: "#?testId=6f203ed108bac039ae29-21ffac55aaf2edc15231"
+            - generic [ref=e223]: pet-gender/edit-pet-gender.spec.ts:41
+        - listitem [ref=e224]:
+          - generic [ref=e225]:
+            - generic [ref=e226]:
+              - img [ref=e228]
+              - generic [ref=e230]:
+                - 'link "US3: Edit Existing Pet Gender › AC-2: pet with MALE → edit → change to Desconocido → updated to UNKNOWN" [ref=e231] [cursor=pointer]':
+                  - /url: "#?testId=6f203ed108bac039ae29-a800c88941f2fe87ba13"
+                - generic [ref=e234] [cursor=pointer]: chromium
+            - generic [ref=e235]: 1.3s
+          - link "pet-gender/edit-pet-gender.spec.ts:55" [ref=e238] [cursor=pointer]:
+            - /url: "#?testId=6f203ed108bac039ae29-a800c88941f2fe87ba13"
+            - generic [ref=e239]: pet-gender/edit-pet-gender.spec.ts:55
+        - listitem [ref=e240]:
+          - generic [ref=e241]:
+            - generic [ref=e242]:
+              - img [ref=e244]
+              - generic [ref=e246]:
+                - 'link "US3: Edit Existing Pet Gender › AC-3: pet with FEMALE → edit → clear gender → saved without gender" [ref=e247] [cursor=pointer]':
+                  - /url: "#?testId=6f203ed108bac039ae29-0832b0ea4e3409ba90f7"
+                - generic [ref=e250] [cursor=pointer]: chromium
+            - generic [ref=e251]: 1.2s
+          - link "pet-gender/edit-pet-gender.spec.ts:69" [ref=e254] [cursor=pointer]:
+            - /url: "#?testId=6f203ed108bac039ae29-0832b0ea4e3409ba90f7"
+            - generic [ref=e255]: pet-gender/edit-pet-gender.spec.ts:69
+        - listitem [ref=e256]:
+          - generic [ref=e257]:
+            - generic [ref=e258]:
+              - img [ref=e260]
+              - generic [ref=e262]:
+                - 'link "US3: Edit Existing Pet Gender › Edit form pre-selects the current gender value" [ref=e263] [cursor=pointer]':
+                  - /url: "#?testId=6f203ed108bac039ae29-e45e9980fab3155918df"
+                - generic [ref=e266] [cursor=pointer]: chromium
+            - generic [ref=e267]: 1.2s
+          - link "pet-gender/edit-pet-gender.spec.ts:83" [ref=e270] [cursor=pointer]:
+            - /url: "#?testId=6f203ed108bac039ae29-e45e9980fab3155918df"
+            - generic [ref=e271]: pet-gender/edit-pet-gender.spec.ts:83
+  - generic [ref=e272]:
+    - button "pet-gender/gender-dropdown-options.spec.ts" [expanded] [ref=e273] [cursor=pointer]:
+      - img [ref=e274]
+      - text: pet-gender/gender-dropdown-options.spec.ts
+    - region [ref=e276]:
+      - list [ref=e277]:
+        - listitem [ref=e278]:
+          - generic [ref=e279]:
+            - generic [ref=e280]:
+              - img [ref=e282]
+              - generic [ref=e284]:
+                - 'link "Edge Cases: Gender Dropdown Options › EC-1: new pet form shows all 4 gender options (blank, Macho, Hembra, Desconocido)" [ref=e285] [cursor=pointer]':
+                  - /url: "#?testId=245f50b8db7f8a2a4003-31009d221f34608e39ed"
+                - generic [ref=e288] [cursor=pointer]: chromium
+            - generic [ref=e289]: 1.1s
+          - link "pet-gender/gender-dropdown-options.spec.ts:13" [ref=e292] [cursor=pointer]:
+            - /url: "#?testId=245f50b8db7f8a2a4003-31009d221f34608e39ed"
+            - generic [ref=e293]: pet-gender/gender-dropdown-options.spec.ts:13
+        - listitem [ref=e294]:
+          - generic [ref=e295]:
+            - generic [ref=e296]:
+              - img [ref=e298]
+              - generic [ref=e300]:
+                - 'link "Edge Cases: Gender Dropdown Options › EC-2: edit pet form shows all 4 gender options" [ref=e301] [cursor=pointer]':
+                  - /url: "#?testId=245f50b8db7f8a2a4003-a858982d778aa94606e4"
+                - generic [ref=e304] [cursor=pointer]: chromium
+            - generic [ref=e305]: 581ms
+          - link "pet-gender/gender-dropdown-options.spec.ts:30" [ref=e308] [cursor=pointer]:
+            - /url: "#?testId=245f50b8db7f8a2a4003-a858982d778aa94606e4"
+            - generic [ref=e309]: pet-gender/gender-dropdown-options.spec.ts:30
+        - listitem [ref=e310]:
+          - generic [ref=e311]:
+            - generic [ref=e312]:
+              - img [ref=e314]
+              - generic [ref=e316]:
+                - 'link "Edge Cases: Gender Dropdown Options › EC-3: new pet form has blank option selected by default" [ref=e317] [cursor=pointer]':
+                  - /url: "#?testId=245f50b8db7f8a2a4003-debc6b1025367c0536a1"
+                - generic [ref=e320] [cursor=pointer]: chromium
+            - generic [ref=e321]: 692ms
+          - link "pet-gender/gender-dropdown-options.spec.ts:45" [ref=e324] [cursor=pointer]:
+            - /url: "#?testId=245f50b8db7f8a2a4003-debc6b1025367c0536a1"
+            - generic [ref=e325]: pet-gender/gender-dropdown-options.spec.ts:45
+  - generic [ref=e326]:
+    - button "pet-gender/gender-shown-in-owner-detail.spec.ts" [expanded] [ref=e327] [cursor=pointer]:
+      - img [ref=e328]
+      - text: pet-gender/gender-shown-in-owner-detail.spec.ts
+    - region [ref=e330]:
+      - list [ref=e331]:
+        - listitem [ref=e332]:
+          - generic [ref=e333]:
+            - generic [ref=e334]:
+              - img [ref=e336]
+              - generic [ref=e338]:
+                - 'link "US2: View Pet Gender in Owner Detail › AC-1: pet with MALE gender shows \"Macho\" on owner detail page" [ref=e339] [cursor=pointer]':
+                  - /url: "#?testId=dc42f2ac6ca9ba0377f4-0a55c2e963408a12babe"
+                - generic [ref=e342] [cursor=pointer]: chromium
+            - generic [ref=e343]: 778ms
+          - link "pet-gender/gender-shown-in-owner-detail.spec.ts:39" [ref=e346] [cursor=pointer]:
+            - /url: "#?testId=dc42f2ac6ca9ba0377f4-0a55c2e963408a12babe"
+            - generic [ref=e347]: pet-gender/gender-shown-in-owner-detail.spec.ts:39
+        - listitem [ref=e348]:
+          - generic [ref=e349]:
+            - generic [ref=e350]:
+              - img [ref=e352]
+              - generic [ref=e354]:
+                - 'link "US2: View Pet Gender in Owner Detail › AC-2: pet with FEMALE gender shows \"Hembra\" on owner detail page" [ref=e355] [cursor=pointer]':
+                  - /url: "#?testId=dc42f2ac6ca9ba0377f4-4b19a59d752b4489a4c7"
+                - generic [ref=e358] [cursor=pointer]: chromium
+            - generic [ref=e359]: 752ms
+          - link "pet-gender/gender-shown-in-owner-detail.spec.ts:48" [ref=e362] [cursor=pointer]:
+            - /url: "#?testId=dc42f2ac6ca9ba0377f4-4b19a59d752b4489a4c7"
+            - generic [ref=e363]: pet-gender/gender-shown-in-owner-detail.spec.ts:48
+        - listitem [ref=e364]:
+          - generic [ref=e365]:
+            - generic [ref=e366]:
+              - img [ref=e368]
+              - generic [ref=e370]:
+                - 'link "US2: View Pet Gender in Owner Detail › AC-3: pet with UNKNOWN gender shows \"Desconocido\" on owner detail page" [ref=e371] [cursor=pointer]':
+                  - /url: "#?testId=dc42f2ac6ca9ba0377f4-eb535e7286a78510b9eb"
+                - generic [ref=e374] [cursor=pointer]: chromium
+            - generic [ref=e375]: 748ms
+          - link "pet-gender/gender-shown-in-owner-detail.spec.ts:57" [ref=e378] [cursor=pointer]:
+            - /url: "#?testId=dc42f2ac6ca9ba0377f4-eb535e7286a78510b9eb"
+            - generic [ref=e379]: pet-gender/gender-shown-in-owner-detail.spec.ts:57
+        - listitem [ref=e380]:
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - img [ref=e384]
+              - generic [ref=e386]:
+                - 'link "US2: View Pet Gender in Owner Detail › AC-4: pet with no gender shows blank on owner detail page" [ref=e387] [cursor=pointer]':
+                  - /url: "#?testId=dc42f2ac6ca9ba0377f4-386356697f210c6a89d8"
+                - generic [ref=e390] [cursor=pointer]: chromium
+            - generic [ref=e391]: 1.3s
+          - link "pet-gender/gender-shown-in-owner-detail.spec.ts:66" [ref=e394] [cursor=pointer]:
+            - /url: "#?testId=dc42f2ac6ca9ba0377f4-386356697f210c6a89d8"
+            - generic [ref=e395]: pet-gender/gender-shown-in-owner-detail.spec.ts:66
+        - listitem [ref=e396]:
+          - generic [ref=e397]:
+            - generic [ref=e398]:
+              - img [ref=e400]
+              - generic [ref=e402]:
+                - 'link "US2: View Pet Gender in Owner Detail › EC: existing pet (owner 1, pet 1) has blank gender on owner detail page" [ref=e403] [cursor=pointer]':
+                  - /url: "#?testId=dc42f2ac6ca9ba0377f4-dad7515833cbe9a3f08c"
+                - generic [ref=e406] [cursor=pointer]: chromium
+            - generic [ref=e407]: 354ms
+          - link "pet-gender/gender-shown-in-owner-detail.spec.ts:75" [ref=e410] [cursor=pointer]:
+            - /url: "#?testId=dc42f2ac6ca9ba0377f4-dad7515833cbe9a3f08c"
+            - generic [ref=e411]: pet-gender/gender-shown-in-owner-detail.spec.ts:75
+  - generic [ref=e412]:
+    - button "pet-gender/register-pet-with-gender.spec.ts" [expanded] [ref=e413] [cursor=pointer]:
+      - img [ref=e414]
+      - text: pet-gender/register-pet-with-gender.spec.ts
+    - region [ref=e416]:
+      - list [ref=e417]:
+        - listitem [ref=e418]:
+          - generic [ref=e419]:
+            - generic [ref=e420]:
+              - img [ref=e422]
+              - generic [ref=e424]:
+                - 'link "US1: Register Pet with Gender › AC-1: selecting Macho saves pet with gender MALE (displayed as Macho)" [ref=e425] [cursor=pointer]':
+                  - /url: "#?testId=03e4c7cadae797bf52a5-2d8bbbf84142a9e94b20"
+                - generic [ref=e428] [cursor=pointer]: chromium
+            - generic [ref=e429]: 875ms
+          - link "pet-gender/register-pet-with-gender.spec.ts:19" [ref=e432] [cursor=pointer]:
+            - /url: "#?testId=03e4c7cadae797bf52a5-2d8bbbf84142a9e94b20"
+            - generic [ref=e433]: pet-gender/register-pet-with-gender.spec.ts:19
+        - listitem [ref=e434]:
+          - generic [ref=e435]:
+            - generic [ref=e436]:
+              - img [ref=e438]
+              - generic [ref=e440]:
+                - 'link "US1: Register Pet with Gender › AC-2: selecting Hembra saves pet with gender FEMALE (displayed as Hembra)" [ref=e441] [cursor=pointer]':
+                  - /url: "#?testId=03e4c7cadae797bf52a5-dfeb2cb826901a5e7222"
+                - generic [ref=e444] [cursor=pointer]: chromium
+            - generic [ref=e445]: 1.3s
+          - link "pet-gender/register-pet-with-gender.spec.ts:35" [ref=e448] [cursor=pointer]:
+            - /url: "#?testId=03e4c7cadae797bf52a5-dfeb2cb826901a5e7222"
+            - generic [ref=e449]: pet-gender/register-pet-with-gender.spec.ts:35
+        - listitem [ref=e450]:
+          - generic [ref=e451]:
+            - generic [ref=e452]:
+              - img [ref=e454]
+              - generic [ref=e456]:
+                - 'link "US1: Register Pet with Gender › AC-3: selecting Desconocido saves pet with gender UNKNOWN (displayed as Desconocido)" [ref=e457] [cursor=pointer]':
+                  - /url: "#?testId=03e4c7cadae797bf52a5-b8ddd7b828beb44fe28a"
+                - generic [ref=e460] [cursor=pointer]: chromium
+            - generic [ref=e461]: 743ms
+          - link "pet-gender/register-pet-with-gender.spec.ts:51" [ref=e464] [cursor=pointer]:
+            - /url: "#?testId=03e4c7cadae797bf52a5-b8ddd7b828beb44fe28a"
+            - generic [ref=e465]: pet-gender/register-pet-with-gender.spec.ts:51
+        - listitem [ref=e466]:
+          - generic [ref=e467]:
+            - generic [ref=e468]:
+              - img [ref=e470]
+              - generic [ref=e472]:
+                - 'link "US1: Register Pet with Gender › AC-4: leaving gender empty saves pet without error and gender is blank" [ref=e473] [cursor=pointer]':
+                  - /url: "#?testId=03e4c7cadae797bf52a5-47e1b99e4cf34ff31bbf"
+                - generic [ref=e476] [cursor=pointer]: chromium
+            - generic [ref=e477]: 720ms
+          - link "pet-gender/register-pet-with-gender.spec.ts:67" [ref=e480] [cursor=pointer]:
+            - /url: "#?testId=03e4c7cadae797bf52a5-47e1b99e4cf34ff31bbf"
+            - generic [ref=e481]: pet-gender/register-pet-with-gender.spec.ts:67

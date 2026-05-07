@@ -31,6 +31,17 @@
                 <div class="control-group">
                     <petclinic:selectField name="type" label="Type " names="${types}" size="5"/>
                 </div>
+                <div class="control-group">
+                    <label class="col-sm-2 control-label">Gender</label>
+                    <div class="col-sm-10">
+                        <form:select path="gender" class="form-control">
+                            <form:option value="">-- Seleccionar --</form:option>
+                            <form:option value="MALE">Macho</form:option>
+                            <form:option value="FEMALE">Hembra</form:option>
+                            <form:option value="UNKNOWN">Desconocido</form:option>
+                        </form:select>
+                    </div>
+                </div>
             </div>
             <div class="form-group">
                 <div class="col-sm-offset-2 col-sm-10">
