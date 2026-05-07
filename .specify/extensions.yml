@@ -130,6 +130,13 @@ hooks:
     description: Validates acceptance criteria through browser-driven or CLI-based
       testing
     condition: null
+  - extension: pr-bridge
+    command: speckit.pr-bridge.generate
+    enabled: true
+    optional: true
+    prompt: Generate a pull request description from the spec artifacts?
+    description: Auto-generate PR description after implementation is complete
+    condition: null
   after_checklist:
   - extension: git
     command: speckit.git.commit
@@ -160,6 +167,5 @@ hooks:
     enabled: true
     optional: false
     prompt: Commit after QA?
-
     description: Auto-commit after tasks-to-issues conversion
     condition: null

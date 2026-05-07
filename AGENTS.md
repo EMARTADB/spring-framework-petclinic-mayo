@@ -27,4 +27,7 @@ Java 17: Follow standard conventions
 - 001-pet-status: Added Java 17 + Spring MVC, Spring Data JPA, Hibernate 7.3.2, Bean Validation
 
 <!-- MANUAL ADDITIONS START -->
+# User communication
+Please provide all documentation in English.
+Please respond to me via the console in Spanish.
 <!-- MANUAL ADDITIONS END -->
