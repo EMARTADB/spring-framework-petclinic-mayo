@@ -19,6 +19,62 @@ class PetTests {
         pet.setBirthDate(LocalDate.of(2020, 1, 1));
     }
 
+    // --- Gender enum tests ---
+
+    @Test
+    void gender_MALE_hasDisplayNameMacho() {
+        assertEquals("Macho", Gender.MALE.getDisplayName());
+    }
+
+    @Test
+    void gender_FEMALE_hasDisplayNameHembra() {
+        assertEquals("Hembra", Gender.FEMALE.getDisplayName());
+    }
+
+    @Test
+    void gender_UNKNOWN_hasDisplayNameDesconocido() {
+        assertEquals("Desconocido", Gender.UNKNOWN.getDisplayName());
+    }
+
+    @Test
+    void gender_enumValues_containsExactlyThreeValues() {
+        assertEquals(3, Gender.values().length);
+    }
+
+    // --- Pet.gender field tests ---
+
+    @Test
+    void getGender_shouldReturnNull_whenNotSet() {
+        assertNull(pet.getGender());
+    }
+
+    @Test
+    void setGender_MALE_shouldReturnMALE() {
+        pet.setGender(Gender.MALE);
+        assertEquals(Gender.MALE, pet.getGender());
+    }
+
+    @Test
+    void setGender_FEMALE_shouldReturnFEMALE() {
+        pet.setGender(Gender.FEMALE);
+        assertEquals(Gender.FEMALE, pet.getGender());
+    }
+
+    @Test
+    void setGender_UNKNOWN_shouldReturnUNKNOWN() {
+        pet.setGender(Gender.UNKNOWN);
+        assertEquals(Gender.UNKNOWN, pet.getGender());
+    }
+
+    @Test
+    void setGender_null_shouldReturnNull() {
+        pet.setGender(Gender.MALE);
+        pet.setGender(null);
+        assertNull(pet.getGender());
+    }
+
+    // --- Existing visit tests ---
+
     @Test
     void getVisits_shouldReturnEmptyList_whenNoVisitsAdded() {
         List<Visit> visits = pet.getVisits();

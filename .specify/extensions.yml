@@ -122,6 +122,21 @@ hooks:
     prompt: Commit implementation changes?
     description: Auto-commit after implementation
     condition: null
+  - extension: qa
+    command: speckit.qa.run
+    enabled: true
+    optional: true
+    prompt: Run QA testing?
+    description: Validates acceptance criteria through browser-driven or CLI-based
+      testing
+    condition: null
+  - extension: pr-bridge
+    command: speckit.pr-bridge.generate
+    enabled: true
+    optional: true
+    prompt: Generate a pull request description from the spec artifacts?
+    description: Auto-generate PR description after implementation is complete
+    condition: null
   after_checklist:
   - extension: git
     command: speckit.git.commit
@@ -144,5 +159,13 @@ hooks:
     enabled: true
     optional: true
     prompt: Commit after syncing issues?
+    description: Auto-commit after tasks-to-issues conversion
+    condition: null
+  after_qa:
+  - extension: git
+    command: speckit.git.commit
+    enabled: true
+    optional: false
+    prompt: Commit after QA?
     description: Auto-commit after tasks-to-issues conversion
     condition: null

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.support.FormattingConversionServiceFactoryBean;
+import org.springframework.samples.petclinic.model.Gender;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
 import org.springframework.samples.petclinic.model.PetType;
@@ -115,6 +116,57 @@ class PetControllerTests {
             .andExpect(model().attributeHasErrors("pet"))
             .andExpect(status().isOk())
             .andExpect(view().name("pets/createOrUpdatePetForm"));
+    }
+
+    // --- Gender form binding tests ---
+
+    @Test
+    void testProcessCreationFormWithGenderMALE() throws Exception {
+        mockMvc.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID)
+            .param("name", "GenderPet")
+            .param("type", "hamster")
+            .param("birthDate", "2024/01/01")
+            .param("gender", "MALE")
+        )
+            .andExpect(status().is3xxRedirection())
+            .andExpect(view().name("redirect:/owners/{ownerId}"));
+    }
+
+    @Test
+    void testProcessCreationFormWithGenderFEMALE() throws Exception {
+        mockMvc.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID)
+            .param("name", "GenderPet2")
+            .param("type", "hamster")
+            .param("birthDate", "2024/02/01")
+            .param("gender", "FEMALE")
+        )
+            .andExpect(status().is3xxRedirection())
+            .andExpect(view().name("redirect:/owners/{ownerId}"));
+    }
+
+    @Test
+    void testProcessCreationFormWithGenderUNKNOWN() throws Exception {
+        mockMvc.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID)
+            .param("name", "GenderPet3")
+            .param("type", "hamster")
+            .param("birthDate", "2024/03/01")
+            .param("gender", "UNKNOWN")
+        )
+            .andExpect(status().is3xxRedirection())
+            .andExpect(view().name("redirect:/owners/{ownerId}"));
+    }
+
+    @Test
+    void testProcessCreationFormWithEmptyGender_shouldSucceed() throws Exception {
+        // Gender is optional — empty value must not cause a validation error
+        mockMvc.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID)
+            .param("name", "NoGenderPet")
+            .param("type", "hamster")
+            .param("birthDate", "2024/04/01")
+            .param("gender", "")
+        )
+            .andExpect(status().is3xxRedirection())
+            .andExpect(view().name("redirect:/owners/{ownerId}"));
     }
 
 }
