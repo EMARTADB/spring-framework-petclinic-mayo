@@ -42,49 +42,103 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
 
 4. **Generate review checklist**: Produce a structured checklist organized by spec section:
 
-   ```markdown
-   # Review Checklist: {Feature Name}
+    ```markdown
+    # Review Checklist: {Feature Name}
 
-   ## Spec Requirement Verification
+    ## Spec Requirement Verification
 
-   ### User Scenario 1: {Title}
-   - [ ] **Requirement**: {Requirement text from spec.md}
-     - **Files**: `src/auth/login.ts` (L12-L45)
-     - **Tests**: `src/auth/__tests__/login.test.ts`
-     - **Verify**: {What the reviewer should check}
+    ### User Scenario 1: {Title}
+    - [ ] **Requirement**: {Requirement text from spec.md}
+      - **Files**: `src/auth/login.ts` (L12-L45)
+      - **Tests**: `src/auth/__tests__/login.test.ts`
+      - **Verify**: {What the reviewer should check}
 
-   - [ ] **Requirement**: {Requirement text}
-     - **Files**: `src/auth/signup.ts` (L8-L32)
-     - **Tests**: `src/auth/__tests__/signup.test.ts`
-     - **Verify**: {What to check}
+    - [ ] **Requirement**: {Requirement text}
+      - **Files**: `src/auth/signup.ts` (L8-L32)
+      - **Tests**: `src/auth/__tests__/signup.test.ts`
+      - **Verify**: {What to check}
 
-   ### User Scenario 2: {Title}
-   - [ ] **Requirement**: {Requirement text}
-     - **Files**: `src/middleware/auth.ts`
-     - **Tests**: ⚠️ No test found
-     - **Verify**: {What to check}
+    ### User Scenario 2: {Title}
+    - [ ] **Requirement**: {Requirement text}
+      - **Files**: `src/middleware/auth.ts`
+      - **Tests**: ⚠️ No test found
+      - **Verify**: {What to check}
 
-   ## Technical Decisions (from plan.md)
-   - [ ] JWT tokens use RS256 signing (not HS256) as specified in plan
-   - [ ] Token refresh uses sliding window expiration
-   - [ ] Password hashing uses bcrypt with cost factor 12
+    ## Technical Decisions (from plan.md)
+    - [ ] JWT tokens use RS256 signing (not HS256) as specified in plan
+    - [ ] Token refresh uses sliding window expiration
+    - [ ] Password hashing uses bcrypt with cost factor 12
 
-   ## Quality Checks
-   - [ ] All spec requirements have corresponding tests
-   - [ ] Error handling covers edge cases from spec assumptions
-   - [ ] No hardcoded values that should be configurable
-   - [ ] Database migrations are reversible
+    ## Quality Checks
+    - [ ] All spec requirements have corresponding tests
+    - [ ] Error handling covers edge cases from spec assumptions
+    - [ ] No hardcoded values that should be configurable
+    - [ ] Database migrations are reversible
 
-   ## Gaps Found
-   - ⚠️ Requirement "Rate limiting on login endpoint" — no matching implementation found
-   - ⚠️ Test missing for "Token refresh after expiration" scenario
-   ```
+    ## Gaps Found
+    - ⚠️ Requirement "Rate limiting on login endpoint" — no matching implementation found
+    - ⚠️ Test missing for "Token refresh after expiration" scenario
+    ```
 
-5. **Output**: Present the checklist ready for copy-paste into a PR comment.
+5. **Save checklist to file**: Save the generated checklist to the feature's spec directory for documentation and tracking.
+
+    ```bash
+    # Create the pr directory if it doesn't exist
+    mkdir -p "specs/{feature}/pr"
+    
+    # Save the checklist to a file
+    cat > "specs/{feature}/pr/pr-checklist.md" << 'EOF'
+    # Review Checklist: {Feature Name}
+
+    ## Spec Requirement Verification
+
+    ### User Scenario 1: {Title}
+    - [ ] **Requirement**: {Requirement text from spec.md}
+      - **Files**: `src/auth/login.ts` (L12-L45)
+      - **Tests**: `src/auth/__tests__/login.test.ts`
+      - **Verify**: {What the reviewer should check}
+
+    - [ ] **Requirement**: {Requirement text}
+      - **Files**: `src/auth/signup.ts` (L8-L32)
+      - **Tests**: `src/auth/__tests__/signup.test.ts`
+      - **Verify**: {What to check}
+
+    ### User Scenario 2: {Title}
+    - [ ] **Requirement**: {Requirement text}
+      - **Files**: `src/middleware/auth.ts`
+      - **Tests**: ⚠️ No test found
+      - **Verify**: {What to check}
+
+    ## Technical Decisions (from plan.md)
+    - [ ] JWT tokens use RS256 signing (not HS256) as specified in plan
+    - [ ] Token refresh uses sliding window expiration
+    - [ ] Password hashing uses bcrypt with cost factor 12
+
+    ## Quality Checks
+    - [ ] All spec requirements have corresponding tests
+    - [ ] Error handling covers edge cases from spec assumptions
+    - [ ] No hardcoded values that should be configurable
+    - [ ] Database migrations are reversible
+
+    ## Gaps Found
+    - ⚠️ Requirement "Rate limiting on login endpoint" — no matching implementation found
+    - ⚠️ Test missing for "Token refresh after expiration" scenario
+    EOF
+    
+    echo "Review checklist saved to: specs/{feature}/pr/pr-checklist.md"
+    ```
+
+6. **Output**: Present the checklist ready for copy-paste into a PR comment, and confirm the file was saved:
+
+   Saved to: `specs/{feature}/pr/pr-checklist.md`
+
+## File Output
+
+The review checklist has also been saved to: `specs/{feature}/pr/pr-checklist.md`
 
 ## Rules
 
-- **Read-only** — this command never modifies any files
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-checklist.md` using the Write file tool; never skip this step
 - **Requirement-driven** — every checklist item must trace to a specific spec requirement, plan decision, or success criterion
 - **File-specific** — always reference exact file paths and line ranges where the implementation lives
 - **Flag missing coverage** — explicitly call out requirements without tests or implementations

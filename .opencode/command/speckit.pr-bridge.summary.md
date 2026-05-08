@@ -79,11 +79,18 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    {Any requirements not covered, missing tests, or architectural concerns}
    ```
 
-5. **Output**: Present the summary ready for use in PR descriptions, Slack messages, or standup updates.
+5. **Save summary to file**: Save the generated summary to the feature's spec directory.
+   - Create `specs/{feature}/pr/` directory if it does not exist
+   - Write the full summary to `specs/{feature}/pr/pr-summary.md`
+   - Use the Write file tool — do NOT use bash echo or heredoc for this step
+
+6. **Output**: Present the summary ready for use in PR descriptions, Slack messages, or standup updates, and confirm the file was saved:
+
+   Saved to: `specs/{feature}/pr/pr-summary.md`
 
 ## Rules
 
-- **Read-only** — this command never modifies any files
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-summary.md` using the Write file tool; never skip this step
 - **Honest assessment** — report gaps and deviations transparently, don't hide incomplete work
 - **Evidence-based** — every claim must reference a specific artifact or git data
 - **Audience-appropriate** — if the user specifies an audience, adjust detail level accordingly

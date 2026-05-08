@@ -46,41 +46,83 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
 
 4. **Generate summary**: Produce a clear, structured summary:
 
-   ```markdown
-   # Change Summary: {Feature Name}
+    ```markdown
+    # Change Summary: {Feature Name}
 
-   ## Intent (from spec)
-   {2-3 sentences describing what the spec intended}
+    ## Intent (from spec)
+    {2-3 sentences describing what the spec intended}
 
-   ## What Was Built
-   {2-3 sentences describing what was actually implemented}
+    ## What Was Built
+    {2-3 sentences describing what was actually implemented}
 
-   ## Alignment
-   | Requirement | Status | Notes |
-   |-------------|--------|-------|
-   | {Req 1} | ✅ Implemented | — |
-   | {Req 2} | ✅ Implemented | — |
-   | {Req 3} | ⚠️ Partial | {What's missing} |
-   | {Req 4} | ❌ Not implemented | {Reason if known} |
+    ## Alignment
+    | Requirement | Status | Notes |
+    |-------------|--------|-------|
+    | {Req 1} | ✅ Implemented | — |
+    | {Req 2} | ✅ Implemented | — |
+    | {Req 3} | ⚠️ Partial | {What's missing} |
+    | {Req 4} | ❌ Not implemented | {Reason if known} |
 
-   ## Scope
-   - **Planned**: {N} requirements, {M} tasks
-   - **Completed**: {X} requirements, {Y} tasks ({percentage}%)
-   - **Files changed**: {N} ({additions} additions, {deletions} deletions)
-   - **Tests added**: {N} test files
+    ## Scope
+    - **Planned**: {N} requirements, {M} tasks
+    - **Completed**: {X} requirements, {Y} tasks ({percentage}%)
+    - **Files changed**: {N} ({additions} additions, {deletions} deletions)
+    - **Tests added**: {N} test files
 
-   ## Deviations
-   {If any — what changed from the original spec/plan and why}
+    ## Deviations
+    {If any — what changed from the original spec/plan and why}
 
-   ## Risks
-   {Any requirements not covered, missing tests, or architectural concerns}
-   ```
+    ## Risks
+    {Any requirements not covered, missing tests, or architectural concerns}
+    ```
 
-5. **Output**: Present the summary ready for use in PR descriptions, Slack messages, or standup updates.
+5. **Save summary to file**: Save the generated summary to the feature's spec directory for documentation and tracking.
+
+    ```bash
+    # Create the pr directory if it doesn't exist
+    mkdir -p "specs/{feature}/pr"
+    
+    # Save the summary to a file
+    cat > "specs/{feature}/pr/pr-summary.md" << 'EOF'
+    # Change Summary: {Feature Name}
+
+    ## Intent (from spec)
+    {2-3 sentences describing what the spec intended}
+
+    ## What Was Built
+    {2-3 sentences describing what was actually implemented}
+
+    ## Alignment
+    | Requirement | Status | Notes |
+    |-------------|--------|-------|
+    | {Req 1} | ✅ Implemented | — |
+    | {Req 2} | ✅ Implemented | — |
+    | {Req 3} | ⚠️ Partial | {What's missing} |
+    | {Req 4} | ❌ Not implemented | {Reason if known} |
+
+    ## Scope
+    - **Planned**: {N} requirements, {M} tasks
+    - **Completed**: {X} requirements, {Y} tasks ({percentage}%)
+    - **Files changed**: {N} ({additions} additions, {deletions} deletions)
+    - **Tests added**: {N} test files
+
+    ## Deviations
+    {If any — what changed from the original spec/plan and why}
+
+    ## Risks
+    {Any requirements not covered, missing tests, or architectural concerns}
+    EOF
+    
+    echo "Change summary saved to: specs/{feature}/pr/pr-summary.md"
+    ```
+
+6. **Output**: Present the summary ready for use in PR descriptions, Slack messages, or standup updates, and confirm the file was saved:
+
+   Saved to: `specs/{feature}/pr/pr-summary.md`
 
 ## Rules
 
-- **Read-only** — this command never modifies any files
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-summary.md` using the Write file tool; never skip this step
 - **Honest assessment** — report gaps and deviations transparently, don't hide incomplete work
 - **Evidence-based** — every claim must reference a specific artifact or git data
 - **Audience-appropriate** — if the user specifies an audience, adjust detail level accordingly

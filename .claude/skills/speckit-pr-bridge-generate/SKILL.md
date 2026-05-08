@@ -109,7 +109,12 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    - Types: `feat`, `fix`, `refactor`, `docs`, `chore`
    - Example: `feat: add JWT authentication with login and signup (#003)`
 
-7. **Output**: Present the generated PR title and description:
+7. **Save PR description to file**: Save the generated PR description to the feature's spec directory.
+   - Create `specs/{feature}/pr/` directory if it does not exist
+   - Write the full PR title and body to `specs/{feature}/pr/pr-description.md`
+   - Use the Write file tool — do NOT use bash echo or heredoc for this step
+
+8. **Output**: Present the generated PR title and description, and confirm the file was saved:
 
    ```markdown
    # PR Ready
@@ -128,9 +133,12 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    - Or run: `gh pr create --title "{title}" --body "{description}"`
    ```
 
+   Saved to: `specs/{feature}/pr/pr-description.md`
+
 ## Rules
 
-- **Read-only** — this command never creates or modifies PRs directly, only generates text
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-description.md`; never skip this step
+- **Artifact-driven** — every section of the PR must trace to a spec artifact or git data
 - **Artifact-driven** — every section of the PR must trace to a spec artifact or git data
 - **Graceful degradation** — if plan.md or tasks.md are missing, generate what you can from spec.md and git
 - **No fabrication** — never invent requirements or changes not found in artifacts or git

@@ -84,11 +84,18 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    - ⚠️ Test missing for "Token refresh after expiration" scenario
    ```
 
-5. **Output**: Present the checklist ready for copy-paste into a PR comment.
+5. **Save checklist to file**: Save the generated checklist to the feature's spec directory.
+   - Create `specs/{feature}/pr/` directory if it does not exist
+   - Write the full checklist to `specs/{feature}/pr/pr-checklist.md`
+   - Use the Write file tool — do NOT use bash echo or heredoc for this step
+
+6. **Output**: Present the checklist ready for copy-paste into a PR comment, and confirm the file was saved:
+
+   Saved to: `specs/{feature}/pr/pr-checklist.md`
 
 ## Rules
 
-- **Read-only** — this command never modifies any files
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-checklist.md` using the Write file tool; never skip this step
 - **Requirement-driven** — every checklist item must trace to a specific spec requirement, plan decision, or success criterion
 - **File-specific** — always reference exact file paths and line ranges where the implementation lives
 - **Flag missing coverage** — explicitly call out requirements without tests or implementations

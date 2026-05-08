@@ -50,81 +50,92 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
 
 5. **Generate PR description**: Produce a complete, ready-to-paste PR body:
 
-   ```markdown
-   ## Summary
+    ```markdown
+    ## Summary
 
-   {2-3 sentence description extracted from spec.md's purpose and user scenarios}
+    {2-3 sentence description extracted from spec.md's purpose and user scenarios}
 
-   ## What Changed
+    ## What Changed
 
-   | Category | Files | Changes |
-   |----------|-------|---------|
-   | Source | {N} files | +{additions} / -{deletions} |
-   | Tests | {N} files | +{additions} / -{deletions} |
-   | Config | {N} files | +{additions} / -{deletions} |
-   | Docs | {N} files | +{additions} / -{deletions} |
+    | Category | Files | Changes |
+    |----------|-------|---------|
+    | Source | {N} files | +{additions} / -{deletions} |
+    | Tests | {N} files | +{additions} / -{deletions} |
+    | Config | {N} files | +{additions} / -{deletions} |
+    | Docs | {N} files | +{additions} / -{deletions} |
 
-   ## Spec Requirements
+    ## Spec Requirements
 
-   {Checklist of requirements from spec.md, each linked to implementing files}
+    {Checklist of requirements from spec.md, each linked to implementing files}
 
-   - [x] {Requirement 1} → `src/auth/login.ts`, `src/auth/login.test.ts`
-   - [x] {Requirement 2} → `src/auth/signup.ts`
-   - [ ] {Requirement 3} → ⚠️ No matching changes found
+    - [x] {Requirement 1} → `src/auth/login.ts`, `src/auth/login.test.ts`
+    - [x] {Requirement 2} → `src/auth/signup.ts`
+    - [ ] {Requirement 3} → ⚠️ No matching changes found
 
-   ## Implementation Approach
+    ## Implementation Approach
 
-   {Brief technical summary from plan.md — key decisions, patterns used}
+    {Brief technical summary from plan.md — key decisions, patterns used}
 
-   ## Task Completion
+    ## Task Completion
 
-   {Progress from tasks.md}
+    {Progress from tasks.md}
 
-   - **Phase 1**: {N}/{M} tasks ✅
-   - **Phase 2**: {N}/{M} tasks ✅
-   - **Total**: {N}/{M} ({percentage}%)
+    - **Phase 1**: {N}/{M} tasks ✅
+    - **Phase 2**: {N}/{M} tasks ✅
+    - **Total**: {N}/{M} ({percentage}%)
 
-   ## Test Plan
+    ## Test Plan
 
-   {List of test files added or modified, with what they cover}
+    {List of test files added or modified, with what they cover}
 
-   - `src/auth/__tests__/login.test.ts` — Login flow, token generation, error cases
-   - `src/auth/__tests__/signup.test.ts` — Registration, validation, duplicate detection
+    - `src/auth/__tests__/login.test.ts` — Login flow, token generation, error cases
+    - `src/auth/__tests__/signup.test.ts` — Registration, validation, duplicate detection
 
-   ## Spec Artifacts
+    ## Spec Artifacts
 
-   - [`spec.md`](specs/{feature}/spec.md)
-   - [`plan.md`](specs/{feature}/plan.md)
-   - [`tasks.md`](specs/{feature}/tasks.md)
-   ```
+    - [`spec.md`](specs/{feature}/spec.md)
+    - [`plan.md`](specs/{feature}/plan.md)
+    - [`tasks.md`](specs/{feature}/tasks.md)
+    ```
+
+6. **Save PR description to file**: Save the generated PR description to the feature's spec directory for documentation and tracking.
+   - Create `specs/{feature}/pr/` directory if it does not exist
+   - Write the full PR title and body to `specs/{feature}/pr/pr-description.md`
+   - Use the Write file tool — do NOT use bash echo or heredoc for this step
 
 6. **Generate PR title**: Create a concise title following common conventions:
    - Format: `{type}: {short description} (#{feature-number})`
    - Types: `feat`, `fix`, `refactor`, `docs`, `chore`
    - Example: `feat: add JWT authentication with login and signup (#003)`
 
-7. **Output**: Present the generated PR title and description:
+7. **Output**: Present the generated PR title and description, and confirm the file was saved:
 
-   ```markdown
-   # PR Ready
+    ```markdown
+    # PR Ready
 
-   **Title**: feat: add JWT authentication with login and signup (#003)
+    **Title**: feat: add JWT authentication with login and signup (#003)
 
-   **Description**: (copy everything below)
+    **Description**: (copy everything below)
 
-   ---
-   {full PR body from step 5}
-   ---
+    ---
+    {full PR body from step 5}
+    ---
 
-   ## How to Use
-   - Copy the title and description above
-   - Create a PR on GitHub targeting `{base-branch}`
-   - Or run: `gh pr create --title "{title}" --body "{description}"`
-   ```
+    ## How to Use
+    - Copy the title and description above
+    - Create a PR on GitHub targeting `{base-branch}`
+    - Or run: `gh pr create --title "{title}" --body "{description}"`
+    ```
+
+   Saved to: `specs/{feature}/pr/pr-description.md`
+
+## File Output
+
+The PR description has also been saved to: `specs/{feature}/pr/pr-description.md`
 
 ## Rules
 
-- **Read-only** — this command never creates or modifies PRs directly, only generates text
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-description.md` using the Write file tool; never skip this step
 - **Artifact-driven** — every section of the PR must trace to a spec artifact or git data
 - **Graceful degradation** — if plan.md or tasks.md are missing, generate what you can from spec.md and git
 - **No fabrication** — never invent requirements or changes not found in artifacts or git

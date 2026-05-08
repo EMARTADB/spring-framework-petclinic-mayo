@@ -107,28 +107,39 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    - Types: `feat`, `fix`, `refactor`, `docs`, `chore`
    - Example: `feat: add JWT authentication with login and signup (#003)`
 
-7. **Output**: Present the generated PR title and description:
+7. **Save PR description to file**: Save the generated PR description to the feature's spec directory.
+   - Create `specs/{feature}/pr/` directory if it does not exist
+   - Write the full PR title and body to `specs/{feature}/pr/pr-description.md`
+   - Use the Write file tool — do NOT use bash echo or heredoc for this step
 
-   ```markdown
-   # PR Ready
+8. **Output**: Present the generated PR title and description, and confirm the file was saved:
 
-   **Title**: feat: add JWT authentication with login and signup (#003)
+    ```markdown
+    # PR Ready
 
-   **Description**: (copy everything below)
+    **Title**: feat: add JWT authentication with login and signup (#003)
 
-   ---
-   {full PR body from step 5}
-   ---
+    **Description**: (copy everything below)
 
-   ## How to Use
-   - Copy the title and description above
-   - Create a PR on GitHub targeting `{base-branch}`
-   - Or run: `gh pr create --title "{title}" --body "{description}"`
-   ```
+    ---
+    {full PR body from step 5}
+    ---
+
+    ## How to Use
+    - Copy the title and description above
+    - Create a PR on GitHub targeting `{base-branch}`
+    - Or run: `gh pr create --title "{title}" --body "{description}"`
+    ```
+
+   Saved to: `specs/{feature}/pr/pr-description.md`
+
+## File Output
+
+The PR description has also been saved to: `specs/{feature}/pr/pr-description.md`
 
 ## Rules
 
-- **Read-only** — this command never creates or modifies PRs directly, only generates text
+- **Always save to file** — every run MUST write `specs/{feature}/pr/pr-description.md` using the Write file tool; never skip this step
 - **Artifact-driven** — every section of the PR must trace to a spec artifact or git data
 - **Graceful degradation** — if plan.md or tasks.md are missing, generate what you can from spec.md and git
 - **No fabrication** — never invent requirements or changes not found in artifacts or git
