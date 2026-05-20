@@ -23,6 +23,9 @@ provides:
     - name: speckit.pr-bridge.summary
       file: commands/speckit.pr-bridge.summary.md
       description: "Generate a concise change summary comparing spec intent with actual implementation"
+    - name: speckit.pr-bridge.publish
+      file: commands/speckit.pr-bridge.publish.md
+      description: "Create a GitHub pull request using the generated pr-description, pr-checklist, and pr-summary artifacts"
 
 hooks:
   after_implement:

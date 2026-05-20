@@ -1,0 +1,8 @@
+links:
+  - feature: 004-daily-agenda
+    issue_url: https://github.com/EMARTADB/spring-framework-petclinic-speckit/issues/6
+    issue_number: 6
+    repo: EMARTADB/spring-framework-petclinic-speckit
+    imported_at: 2026-05-11T13:58:00Z
+    last_synced_at: 2026-05-13T16:30:00Z
+    spec_file: specs/004-daily-agenda/spec.md

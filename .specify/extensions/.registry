@@ -56,6 +56,44 @@
       },
       "registered_skills": [],
       "installed_at": "2026-05-07T12:32:02.034594+00:00"
+    },
+    "conduct": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:04cd27f87ea721fa9b53310a6ef241428a3c5095086770c2e352cfed6cba461a",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.conduct.run"
+        ],
+        "opencode": [
+          "speckit.conduct.run"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-05-08T12:06:18.738299+00:00"
+    },
+    "issue": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:33da4b7ddf4cf77a57aa4822738f261c81033189cacea2934051ad964d451fea",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.issue.import",
+          "speckit.issue.link",
+          "speckit.issue.sync"
+        ],
+        "opencode": [
+          "speckit.issue.import",
+          "speckit.issue.link",
+          "speckit.issue.sync"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-05-11T09:40:48.855191+00:00"
     }
   }
 }

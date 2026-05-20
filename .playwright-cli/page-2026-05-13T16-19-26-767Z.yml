@@ -1,0 +1,21 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: ◈
+      - generic [ref=e7]: OpenSpec Pipeline Monitor
+      - generic [ref=e8]: Coding-by-NTTDATA
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]: Change
+        - combobox "Select a change" [disabled] [ref=e13]:
+          - option "Loading changes…" [disabled]
+      - generic "Refreshing…" [ref=e14]: ●
+  - main [ref=e15]:
+    - region "Pipeline graph" [ref=e16]:
+      - generic [ref=e17]: Loading pipeline…
+    - complementary "Stage details" [ref=e18]:
+      - generic [ref=e19]: Stage Details
+      - paragraph [ref=e21]: Click a stage node to see its details.
+  - contentinfo "Agent session" [ref=e22]:
+    - generic [ref=e23]: Agent Session
+    - paragraph [ref=e25]: Loading session…
